@@ -262,8 +262,8 @@ export function DashboardShell({
       key={item.href}
       href={item.href}
       className={cn(
-        "flex items-center gap-3 rounded-md py-2.5 text-sm font-medium transition-colors border-l-2",
-        nested ? "pl-7 pr-3" : "px-3",
+        "flex items-center gap-2.5 rounded-md py-1.5 text-sm font-medium transition-colors border-l-2",
+        nested ? "pl-6 pr-2.5" : "px-2.5",
         isActive(item.href)
           ? "border-sky-300 bg-white/10 text-white"
           : "border-transparent text-white/70 hover:bg-white/5 hover:text-white",
@@ -276,7 +276,7 @@ export function DashboardShell({
 
   const navContent = (
     <nav
-      className="flex-1 overflow-y-auto p-3 space-y-1"
+      className="flex-1 min-h-0 overflow-y-auto p-2 space-y-0.5"
       aria-label="Navigasi dashboard"
     >
       {groups.map((group, gi) => {
@@ -291,7 +291,7 @@ export function DashboardShell({
         const groupActive = group.items.some((it) => isActive(it.href));
         const GroupIcon = group.icon;
         return (
-          <div key={group.label} className="pt-1">
+          <div key={group.label} className="pt-0.5">
             <button
               type="button"
               aria-expanded={open}
@@ -302,7 +302,7 @@ export function DashboardShell({
                 }))
               }
               className={cn(
-                "flex w-full items-center gap-2 rounded-md px-3 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors cursor-pointer",
+                "flex w-full items-center gap-2 rounded-md px-2.5 py-1 text-[11px] leading-4 font-semibold uppercase tracking-wider transition-colors cursor-pointer",
                 groupActive
                   ? "text-white"
                   : "text-white/45 hover:text-white/80",
@@ -330,13 +330,13 @@ export function DashboardShell({
   );
 
   const brand = (
-    <div className="flex items-center gap-3 border-b border-white/10 px-4 py-4 shrink-0">
+    <div className="flex items-center gap-2.5 border-b border-white/10 px-3 py-2.5 shrink-0">
       <Image
         src="/logo-desa.png"
         alt="Lambang Kabupaten Morowali"
         width={40}
         height={46}
-        className="h-10 w-auto shrink-0"
+        className="h-9 w-auto shrink-0"
       />
       <span className="flex flex-col leading-tight min-w-0">
         <span className="text-[10px] font-semibold uppercase tracking-wide text-white/55 truncate">
@@ -353,10 +353,10 @@ export function DashboardShell({
   );
 
   const sidebarFooter = (
-    <div className="border-t border-white/10 p-3">
+    <div className="border-t border-white/10 p-2 shrink-0">
       <Link
         href="/"
-        className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white transition-colors"
+        className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium text-white/70 hover:bg-white/5 hover:text-white transition-colors"
       >
         <Globe className="h-4 w-4" aria-hidden />
         Lihat Situs Desa
